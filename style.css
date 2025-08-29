@@ -1,0 +1,59 @@
+:root {
+  --size: 20px;
+  --primary-color: red;
+  --border-width: black;
+  --border: 1px solid var(--border-color);
+  --cube-size: 250px;
+  --secondary-color: orange;
+  --chorizo: move-cube 1.5s linear infinite alternate-reverse,
+    pulse 1.5s linear infinite alternate;
+}
+
+.ball {
+  width: var(--size);
+  height: var(--size);
+  border-radius: 50%;
+  border: var(--border);
+  background-color: var(--primary-color);
+  animation: var(--chorizo);
+}
+@keyframes move-cube {
+  0%,
+  100% {
+    transform: translateX(0px, 0px);
+  }
+
+  25% {
+    transform: translate(var(--cube-size), 0px);
+  }
+
+  50% {
+    transform: translate(var(--cube-size), var(--cube-size));
+  }
+
+  75% {
+    transform: translate(0px, var(--cube-size));
+  }
+}
+
+@keyframes pulse {
+  0%,
+  25%,
+  50%,
+  75%,
+  100% {
+    background-color: var(--secondary-color);
+  }
+
+  1%,
+  24%,
+  26%,
+  49%,
+  51%,
+  74%,
+  76%,
+  99% {
+    opacity: 1;
+    background-color: var(--primary-color);
+  }
+}
